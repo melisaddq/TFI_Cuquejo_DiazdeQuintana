@@ -4,5 +4,6 @@ public enum EstadoContrato {
     VIGENTE,
     PENDIENTE, // Creado pero sin firmar (Borrador)
     FINALIZADO,
-    CANCELADO
+    CANCELADO,
+    RESCINDIDO
 }
