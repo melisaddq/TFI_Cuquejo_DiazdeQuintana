@@ -26,7 +26,7 @@ public class AjusteContratoEntity {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "indice_id")
-    private IndiceEntity indiceEntity;
+    private ValorIndiceEntity valorIndiceEntity;
 
     @Column(name = "fecha_aplicacion", nullable = false)
     private LocalDate fechaAplicacion;
