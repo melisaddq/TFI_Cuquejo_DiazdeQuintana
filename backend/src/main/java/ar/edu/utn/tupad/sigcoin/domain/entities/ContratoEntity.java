@@ -1,7 +1,9 @@
 package ar.edu.utn.tupad.sigcoin.domain.entities;
 
 import ar.edu.utn.tupad.sigcoin.domain.enums.EstadoContrato;
-import ar.edu.utn.tupad.sigcoin.domain.enums.TipoIndice;
+import ar.edu.utn.tupad.sigcoin.domain.enums.Moneda;
+import ar.edu.utn.tupad.sigcoin.domain.enums.ParteRescision;
+import ar.edu.utn.tupad.sigcoin.domain.enums.TipoAjuste;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,7 +11,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Set;
@@ -43,22 +44,66 @@ public class ContratoEntity {
     @Column(name = "fecha_fin", nullable = false)
     private LocalDate fechaFin;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Moneda moneda;
+
     @Column(name = "importe_inicial", nullable = false)
     private BigDecimal importeInicial;
 
     @Column(name = "importe_vigente", nullable = false)
     private BigDecimal importeVigente;
 
-    @Column(name = "periodicidad_meses", nullable = false)
-    private Integer periodicidadMeses;
+    // ---------- Ajuste ----------
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "tipo_indice", nullable = false)
-    private TipoIndice tipoIndice;
+    @Column(name = "tipo_ajuste", nullable = false)
+    private TipoAjuste tipoAjuste;
+
+    // Solo si tipoAjuste = POR_INDICE
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "tipo_indice_id")
+    private TipoIndiceEntity tipoIndiceEntity;
+
+    // Solo si tipoAjuste = ACUERDO_PROPIETARIO
+    @Column(name = "porcentaje_acuerdo", precision = 7, scale = 4)
+    private BigDecimal porcentajeAcuerdo;
+
+    // Cada cuántos meses ajusta (null si es SIN_AJUSTE)
+    @Column(name = "periodicidad_meses")
+    private Integer periodicidadMeses;
+
+    @Column(name = "fecha_proximo_ajuste")
+    private LocalDate fechaProximoAjuste;
+
+    // ---------- Condiciones comerciales ----------
+
+    // Se precargan desde ConfiguracionInmobiliaria y se pueden modificar por contrato
+    @Column(name = "comision_porcentaje", nullable = false, precision = 7, scale = 4)
+    private BigDecimal comisionPorcentaje;
+
+    @Column(name = "interes_mora_diario", nullable = false, precision = 7, scale = 4)
+    private BigDecimal interesMoraDiario;
+
+    // ---------- Estado y rescisión ----------
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private EstadoContrato estado;
+
+    @Column(name = "fecha_rescision")
+    private LocalDate fechaRescision;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "rescindido_por")
+    private ParteRescision rescindidoPor;
+
+    @Column(name = "motivo_rescision")
+    private String motivoRescision;
+
+    // Opcional: no siempre se aplica multa
+    @Column
+    private BigDecimal multa;
 
     @Column(name = "creado_en", nullable = false, updatable = false)
     private LocalDateTime creadoEn;
@@ -68,22 +113,9 @@ public class ContratoEntity {
         this.creadoEn = LocalDateTime.now();
     }
 
-
-    // Todo
-    public BigDecimal calcularNuevoImporte(BigDecimal porcentajeAjuste) {
-        // 1. Convertimos el porcentaje a decimal (ej: 150% pasa a ser 1.50)
-        // Es recomendable usar String ("100") en BigDecimal para evitar pérdida de precisión
-        BigDecimal factorDecimal = porcentajeAjuste.divide(new BigDecimal("100"));
-
-        // 2. Calculamos el monto de aumento multiplicando el importe vigente por el factor
-        BigDecimal montoAumento = this.importeVigente.multiply(factorDecimal);
-
-        // 3. Retornamos la suma del importe actual más el aumento calculado, redondeada a centavos
-        return this.importeVigente.add(montoAumento).setScale(2, RoundingMode.HALF_UP);
-    }
-    // Actualizamos importeVigente
-
-    public void aplicarAjuste(BigDecimal porcentajeAjuste) {
-        this.importeVigente = calcularNuevoImporte(porcentajeAjuste);
+    // El cálculo del nuevo importe lo hace el service de ajustes,
+    // porque depende del tipo (ICL: cociente de valores; acuerdo: porcentaje fijo)
+    public void aplicarAjuste(BigDecimal nuevoImporte) {
+        this.importeVigente = nuevoImporte;
     }
 }

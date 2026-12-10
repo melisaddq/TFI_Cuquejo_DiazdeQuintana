@@ -36,8 +36,8 @@ public class CajaEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Moneda moneda;
-    @Column(nullable = false)
-    private BigDecimal saldo;
+    @Column(name = "saldo_inicial", nullable = false)
+    private BigDecimal saldoInicial;
     @Column(nullable = false)
     private Boolean activa;
 
