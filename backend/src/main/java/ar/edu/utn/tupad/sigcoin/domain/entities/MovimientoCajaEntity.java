@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.Immutable;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -17,6 +18,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "movimiento_caja")
+@Immutable
 public class MovimientoCajaEntity {
 
     @Id
@@ -39,6 +41,11 @@ public class MovimientoCajaEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario_id", nullable = false)
     private UsuarioEntity usuarioEntity;
+
+    // Si este movimiento es un contramovimiento, apunta al movimiento que anula
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "movimiento_anulado_id")
+    private MovimientoCajaEntity movimientoAnulado;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
