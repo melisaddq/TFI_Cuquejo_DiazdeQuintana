@@ -1,7 +1,8 @@
 package ar.edu.utn.tupad.sigcoin.domain.enums;
 
-public enum EstadoCobranza {
+public enum EstadoLiquidacion {
     PENDIENTE,
+    PAGADA_PARCIAL,
     PAGADA,
-    CANCELADA
+    ANULADA
 }

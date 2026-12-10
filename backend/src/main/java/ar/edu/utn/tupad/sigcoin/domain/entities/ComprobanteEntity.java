@@ -26,8 +26,8 @@ public class ComprobanteEntity {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "cobranza_id", nullable = false)
-    private CobranzaEntity cobranzaEntity;
+    @JoinColumn(name = "pago_id", nullable = false)
+    private PagoEntity pagoEntity;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "emitido_por", nullable = false)

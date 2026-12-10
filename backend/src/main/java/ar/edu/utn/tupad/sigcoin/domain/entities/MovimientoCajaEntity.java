@@ -29,10 +29,10 @@ public class MovimientoCajaEntity {
     @JoinColumn(name = "caja_id", nullable = false)
     private CajaEntity cajaEntity;
 
-    // Un movimiento se origina en una cobranzaEntity o en una solicitud de pago (o en ninguna, si es manual)
+    // Un movimiento se origina en un pago, en una solicitud de pago o en ninguno (si es manual)
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "cobranza_id")
-    private CobranzaEntity cobranzaEntity;
+    @JoinColumn(name = "pago_id")
+    private PagoEntity pagoEntity;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "solicitud_pago_id")
