@@ -41,7 +41,7 @@ public class AjusteContratoEntity {
     @Column(name = "importe_anterior", nullable = false)
     private BigDecimal importeAnterior;
 
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 9 , scale = 4)
     private BigDecimal porcentaje;
 
     @Column(name = "nuevo_importe", nullable = false)

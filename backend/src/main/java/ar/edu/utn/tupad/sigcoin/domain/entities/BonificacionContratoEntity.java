@@ -33,7 +33,7 @@ public class BonificacionContratoEntity {
     private TipoBonificacion tipo;
 
     // Va uno de los dos: porcentaje o monto fijo (lo valida el service)
-    @Column
+    @Column(precision = 7, scale = 4)
     private BigDecimal porcentaje;
 
     @Column

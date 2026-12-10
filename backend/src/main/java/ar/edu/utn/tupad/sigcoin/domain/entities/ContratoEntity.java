@@ -66,7 +66,7 @@ public class ContratoEntity {
     private TipoIndiceEntity tipoIndiceEntity;
 
     // Solo si tipoAjuste = ACUERDO_PROPIETARIO
-    @Column(name = "porcentaje_acuerdo")
+    @Column(name = "porcentaje_acuerdo", precision = 7, scale = 4)
     private BigDecimal porcentajeAcuerdo;
 
     // Cada cuántos meses ajusta (null si es SIN_AJUSTE)
@@ -79,10 +79,10 @@ public class ContratoEntity {
     // ---------- Condiciones comerciales ----------
 
     // Se precargan desde ConfiguracionInmobiliaria y se pueden modificar por contrato
-    @Column(name = "comision_porcentaje", nullable = false)
+    @Column(name = "comision_porcentaje", nullable = false, precision = 7, scale = 4)
     private BigDecimal comisionPorcentaje;
 
-    @Column(name = "interes_mora_diario", nullable = false)
+    @Column(name = "interes_mora_diario", nullable = false, precision = 7, scale = 4)
     private BigDecimal interesMoraDiario;
 
     // ---------- Estado y rescisión ----------

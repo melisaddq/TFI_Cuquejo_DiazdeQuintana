@@ -40,7 +40,7 @@ public class PagoEntity {
     private Moneda moneda;
 
     // Solo si se paga en una moneda distinta a la del contrato (ej: contrato en USD pagado en ARS)
-    @Column(name = "tipo_cambio")
+    @Column(name = "tipo_cambio", precision = 15, scale = 4)
     private BigDecimal tipoCambio;
 
     @Enumerated(EnumType.STRING)
